@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Blanc</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="examen.css">
+</head>
+<body>
+
+    <div id="intro-overlay" class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-icon">🎓</div>
+            <h1>Examen Blanc</h1>
+            <p class="intro-subtitle">Mode conditions réelles</p>
+            
+            <div class="intro-details">
+                <span>📋 30 Questions</span>
+                <span class="separator">•</span>
+                <span id="time-config-display">Chargement...</span>
+            </div>
+
+            <button id="btn-start-exam" class="btn-start-hero">
+                OUVRIR LE SUJET
+            </button>
+
+            <a href="../qcm.html" class="link-back">Annuler</a>
+        </div>
+    </div>
+
+    <div class="exam-container" id="exam-interface" style="display: none;">
+        <div class="exam-header">
+            <div class="progress-info">
+                <span id="q-indicator">Question 1 / 30</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar"></div>
+                </div>
+            </div>
+            <div class="timer-display" id="timer-display">00:00</div>
+        </div>
+
+        <div class="question-card" id="question-area"></div>
+
+        <div class="footer-controls">
+            <button id="btn-validate" class="btn-validate" disabled>Valider la réponse</button>
+        </div>
+    </div>
+
+    <div class="results-container" id="results-interface" style="display: none;">
+        <div class="result-header">
+            <div class="res-icon" id="res-icon">📊</div>
+            <h1 id="res-title">Résultat</h1>
+            <div class="final-score" id="res-score">--/30</div>
+            <p id="res-msg">Calcul du score...</p>
+            <div class="res-actions">
+                <button class="btn-retry" onclick="location.reload()">🔄 Réessayer</button>
+                <a href="../qcm.html" class="btn-quit">❌ Quitter</a>
+            </div>
+        </div>
+
+        <div class="recap-title">👇 Détail de la session 👇</div>
+        <div class="recap-list" id="recap-list"></div>
+    </div>
+
+    <script src="examen.js" defer></script>
+</body>
+</html>

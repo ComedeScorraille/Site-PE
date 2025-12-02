@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Compte</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="/http/Compte/compte.css">
+</head>
+<body>
+
+    <div class="main-content">
+
+        <header class="account-header">
+            <div class="profile-photo-container">
+                <img src="/http/Compte/Photo_de_profil/Default.png" class="profile-photo" alt="Photo de profil" id="profilePhoto">
+            </div>
+            <h1 class="username" id="fullUsername"></h1>
+        </header>
+
+        <section class="section-card">
+            <form id="profileUpdateForm" enctype="multipart/form-data"> 
+                
+                <h2 class="section-title">Infos personnelles</h2>
+
+                <div class="info-grid-container">
+
+                    <div class="info-box">
+                        <label for="emailValue" class="info-label">Email</label>
+                        <input type="email" class="info-field editable-field" id="emailValue" name="email" required>
+                    </div>
+
+                    <div class="info-box">
+                        <label for="passwordValue" class="info-label">Nouveau mot de passe</label>
+                        <input type="password" class="info-field editable-field" id="passwordValue" name="password" value="">
+                    </div>
+                    
+                    <div class="info-box">
+                        <label for="pseudoValue" class="info-label">Pseudo</label>
+                        <input type="text" class="info-field editable-field" id="pseudoValue" name="pseudo" required>
+                    </div>
+
+                    <div class="info-box photo-upload-box">
+                        <label for="photoFile" class="info-label">Photo de profil</label>
+                        <div class="photo-input-group">
+                            <input type="file" id="photoFile" name="photoFile" accept="image/*" class="hidden-file-input">
+                            
+                            <button type="button" id="selectPhotoButton" class="save-button" style="padding: 10px 15px;">Choisir un fichier</button>
+                            
+                            <span id="fileNameDisplay" class="file-name-display">Aucun fichier sélectionné.</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <footer class="action-footer">
+                    <button type="submit" class="save-button" id="saveButton">
+                        Enregistrer </button>
+                </footer>
+            </form>
+        </section>
+    </div> 
+    
+    <div id="notification-toast" class="notification-toast">
+        Compte mis à jour ! ✅
+    </div>
+
+<script>
+    window.PAGE_TITLE = "Mon Compte";
+</script>
+
+<script src="/http/Compte/compte.js"></script>
+<script src="/http/Sidebar/sidebar.js" defer></script>
+</body>
+</html>

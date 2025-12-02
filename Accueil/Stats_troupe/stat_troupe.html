@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement Troupe</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="stat_troupe.css">
+</head>
+<body>
+
+    <script>window.PAGE_TITLE = "MA TROUPE";</script>
+    <script src="/http/Sidebar/sidebar.js"></script>
+
+    <div class="main-content" id="mainContent">
+        
+        <div class="troupe-header">
+            <h2 id="troupeNameTitle">Chargement...</h2>
+            <p>Classement basé sur la moyenne des QCM (Examens).</p>
+        </div>
+
+        <div class="podium-container" id="podiumContainer" style="display: none;">
+            
+            <div class="podium-step step-silver" id="podium-2">
+                <div class="avatar-crown-wrapper">
+                    <img src="" alt="Avatar" class="podium-avatar">
+                    <span class="medal-icon">🥈</span>
+                </div>
+                <div class="podium-name">--</div>
+                <div class="podium-score">--/30</div>
+                <div class="podium-bar">2</div>
+            </div>
+
+            <div class="podium-step step-gold" id="podium-1">
+                <div class="avatar-crown-wrapper">
+                    <span class="crown-icon">👑</span>
+                    <img src="" alt="Avatar" class="podium-avatar">
+                    <span class="medal-icon">🥇</span>
+                </div>
+                <div class="podium-name">--</div>
+                <div class="podium-score">--/30</div>
+                <div class="podium-bar">1</div>
+            </div>
+
+            <div class="podium-step step-bronze" id="podium-3">
+                <div class="avatar-crown-wrapper">
+                    <img src="" alt="Avatar" class="podium-avatar">
+                    <span class="medal-icon">🥉</span>
+                </div>
+                <div class="podium-name">--</div>
+                <div class="podium-score">--/30</div>
+                <div class="podium-bar">3</div>
+            </div>
+        </div>
+
+        <div class="ranking-list" id="rankingList">
+            </div>
+
+        <div id="emptyMessage" class="empty-troupe" style="display: none;">
+            <p>Aucune donnée disponible pour cette troupe.</p>
+        </div>
+
+    </div>
+
+    <script src="stat_troupe.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+/* ============================= */
+/* 🛠️ IMPORTER LA POLICE ROBOTO   */
+/* ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* ============================= */
+/* 🔹 VARIABLES GLOBALES          */
+/* ============================= */
+:root {
+    --sidebar-width: 250px;
+    --navbar-bg: #001f3f;
+    --navbar-hover-bg: #00264d;
+    --sidebar-start: #00264d;
+    --sidebar-end: #001f3f;
+    --highlight-color: #4da6ff;
+    --logout-color: #ff4d4d;
+    --navbar-height: 70px; 
+}
+
+/* ============================= */
+/* 🔹 RESET & BODY                */
+/* ============================= */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden; 
+}
+
+/* ============================= */
+/* 🔹 NAVBAR                       */
+/* ============================= */
+.navbar {
+    background: var(--navbar-bg);
+    color: white;
+    
+    height: var(--navbar-height); 
+    padding: 0 20px; 
+    box-sizing: border-box; 
+    
+    position: relative; 
+    width: 100%;
+    margin: 0;
+    top: 0;
+    left: 0;
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: background 0.3s;
+}
+
+.navbar:hover {
+    background: var(--navbar-hover-bg);
+}
+
+/* ============================= */
+/* ⭐️ TITRE CENTRÉ (TAILLE AUGMENTÉE) ⭐️ */
+/* ============================= */
+.navbar-title {
+    position: absolute; 
+    left: 50%;          
+    transform: translateX(-50%); 
+    
+    /* 👇 C'est ici que j'ai augmenté la taille */
+    font-size: 28px; 
+    
+    font-weight: bold;
+    color: white;
+    white-space: nowrap; 
+    text-transform: uppercase; 
+    pointer-events: none; 
+}
+
+/* ============================= */
+/* 🔹 MENU UTILISATEUR            */
+/* ============================= */
+.user-menu-trigger {
+    display: flex;
+    align-items: center;
+    margin-left: auto; 
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.user-menu-trigger:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.user-profile-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    height: 100%;
+}
+
+.dropdown-icon {
+    font-size: 16px;
+    margin-left: 10px;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s, color 0.3s;
+    user-select: none;
+}
+
+.dropdown-icon:hover {
+    color: var(--highlight-color);
+}
+
+/* ============================= */
+/* 🔹 MENU DÉROULANT              */
+/* ============================= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 180px;
+    background: #00264d;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    border-radius: 0 0 6px 6px;
+    overflow: hidden;
+    z-index: 1010;
+    display: none;
+    padding: 5px 0;
+    margin-top: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    font-size: 16px;
+    text-decoration: none;
+    color: #d1d9e6;
+    transition: background 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background: #004080;
+    color: white;
+}
+
+.dropdown-menu .divider {
+    height: 1px;
+    background: rgba(77,166,255,0.2);
+    margin: 5px 0;
+}
+
+.dropdown-menu .logout {
+    color: var(--logout-color);
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.dropdown-menu .logout:hover {
+    background: var(--logout-color);
+    color: white;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.dropdown-menu.visible {
+    display: block;
+}
+
+/* ============================= */
+/* 🔹 AVATAR & TEXTE UTILISATEUR  */
+/* ============================= */
+.user-profile {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background: var(--highlight-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #001f3f;
+    box-shadow: 0 0 5px rgba(77,166,255,0.5);
+}
+
+.user-avatar img.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* ============================= */
+/* 🔹 ICON MENU                    */
+/* ============================= */
+.menu-icon {
+    font-size: 36px;
+    cursor: pointer;
+    color: white;
+    user-select: none;
+    transition: transform 0.2s;
+}
+
+.menu-icon:hover {
+    transform: scale(1.1);
+}
+
+/* ============================= */
+/* 🔹 SIDEBAR                     */
+/* ============================= */
+.sidebar {
+    height: 100vh;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to bottom, var(--sidebar-start), var(--sidebar-end));
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px; 
+    display: flex;
+    flex-direction: column;
+    z-index: 2000; 
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+.sidebar.active {
+    width: var(--sidebar-width);
+    box-shadow: 2px 0 15px rgba(77,166,255,0.2);
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 12px;
+    overflow-y: auto;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    font-size: 18px;
+    text-decoration: none;
+    color: #d1d9e6;
+    border-radius: 8px;
+    margin: 6px 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0,64,128,0.6);
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateX(5px);
+}
+
+.sidebar a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--highlight-color);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+.sidebar a:hover::before {
+    transform: scaleY(1);
+}
+
+/* ============================= */
+/* 🔹 ACCUEIL ET SÉPARATEURS       */
+/* ============================= */
+.sidebar-home {
+    font-weight: bold;
+    background: linear-gradient(to right, #003366, #004080);
+    margin-bottom: 12px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sidebar-home:hover {
+    background: linear-gradient(to right, #004080, #0050a0);
+    box-shadow: 0 4px 12px rgba(0,128,255,0.3);
+}
+
+.compte-divider {
+    border-top: 1px solid rgba(77,166,255,0.2);
+    margin: 12px 0;
+}
+
+.mon-compte {
+    margin-top: auto;
+    padding: 12px 12px;
+}
+
+/* ============================= */
+/* 🔹 SCROLLBAR SIDEBAR           */
+/* ============================= */
+.sidebar-links::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-links::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+.sidebar-links::-webkit-scrollbar-track {
+    background: transparent;
+}

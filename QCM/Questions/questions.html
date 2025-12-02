@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banque de Questions - Admin</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="questions.css"> 
+</head>
+<body>
+    
+    <div class="main-content">
+
+        <header class="admin-header">
+            <h1 class="page-title">Banque de Questions</h1>
+        </header>
+
+        <div class="toolbar-card">
+            <div class="search-filter-group">
+                <input type="text" id="searchQuestion" class="search-input" placeholder="🔍 Rechercher une question...">
+                
+                <select id="themeFilter" class="filter-select">
+                    <option value="all">Tous les thèmes</option>
+                    </select>
+            </div>
+            
+            <button id="openAddModalBtn" class="btn-add">
+                + Ajouter une question
+            </button>
+        </div>
+
+        <div id="questionsList" class="questions-container">
+            <p style="text-align:center; color:#666;">Chargement...</p>
+        </div>
+
+    </div> 
+
+    <div id="addQuestionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nouvelle Question</h2>
+                <button id="closeAddBtn" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="addQuestionForm" enctype="multipart/form-data">
+                    
+                    <div class="form-row compact">
+                        <div class="form-group half">
+                            <label>Thème</label>
+                            <select name="theme" class="admin-input" required>
+                                <option value="Balisage">Balisage</option>
+                                <option value="Règles de Barre et de Route">Règles de Barre</option>
+                                <option value="Feux et Marques des Navires">Feux et Marques</option>
+                                <option value="Signaux Sonores et Lumineux">Signaux Sonores</option>
+                                <option value="Météo">Météo</option>
+                                <option value="VHF et Communication">VHF</option>
+                                <option value="Réglementations Scouts">Réglementation</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label>Image (Optionnel)</label>
+                            <input type="file" name="question_image" class="admin-input file-input" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Question</label>
+                        <textarea name="question_texte" class="admin-input" rows="2" placeholder="Intitulé de la question..." required></textarea>
+                    </div>
+
+                    <div class="answers-compact-layout">
+                        <div class="correct-answer-section">
+                            <label>✅ Bonne Réponse</label>
+                            <input type="text" name="reponse_correcte" class="admin-input" placeholder="La réponse correcte ici" required>
+                        </div>
+                        
+                        <div class="wrong-answers-section">
+                            <label>❌ Mauvaises Réponses (Distracteurs)</label>
+                            <div class="wrong-grid">
+                                <input type="text" name="reponse_fausse_1" class="admin-input" placeholder="Faux 1" required>
+                                <input type="text" name="reponse_fausse_2" class="admin-input" placeholder="Faux 2" required>
+                                <input type="text" name="reponse_fausse_3" class="admin-input" placeholder="Faux 3" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelAddBtn" class="btn-cancel">Annuler</button>
+                        <button type="submit" class="btn-save">Créer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="questionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Modifier la Question</h2>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="editQuestionForm" enctype="multipart/form-data">
+                    <input type="hidden" name="id" id="edit_id">
+                    
+                    <div class="form-row compact">
+                         <div class="form-group half">
+                            <label>Thème</label>
+                            <select name="theme" id="edit_theme" class="admin-input" required>
+                                <option value="Balisage">Balisage</option>
+                                <option value="Règles de Barre et de Route">Règles de Barre</option>
+                                <option value="Feux et Marques des Navires">Feux et Marques</option>
+                                <option value="Signaux Sonores et Lumineux">Signaux Sonores</option>
+                                <option value="Météo">Météo</option>
+                                <option value="VHF et Communication">VHF</option>
+                                <option value="Réglementations Scouts">Réglementation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group half">
+                            <label>Image</label>
+                            <div class="image-edit-container">
+                                <div id="current_image_preview_box" class="img-preview hidden">
+                                    <img src="" id="edit_img_preview" alt="Actuelle">
+                                    <span class="img-label">Actuelle</span>
+                                </div>
+                                <input type="file" name="question_image" class="admin-input file-input" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Question</label>
+                        <textarea name="question_texte" id="edit_question" class="admin-input" rows="2"></textarea>
+                    </div>
+
+                    <div class="answers-compact-layout">
+                        <div class="correct-answer-section">
+                            <label>✅ Bonne Réponse</label>
+                            <input type="text" name="reponse_correcte" id="edit_correct" class="admin-input" required>
+                        </div>
+                        
+                        <div class="wrong-answers-section">
+                            <label>❌ Mauvaises Réponses</label>
+                            <div class="wrong-grid">
+                                <input type="text" name="reponse_fausse_1" id="edit_wrong_1" class="admin-input" required>
+                                <input type="text" name="reponse_fausse_2" id="edit_wrong_2" class="admin-input" required>
+                                <input type="text" name="reponse_fausse_3" id="edit_wrong_3" class="admin-input" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification-toast" class="notification-toast"></div>
+
+    <script src="/http/Sidebar/sidebar.js" defer></script>
+    <script src="questions.js" defer></script> 
+</body>
+</html>

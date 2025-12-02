@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entraînement QCM</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="entrainement.css">
+</head>
+<body>
+
+    <div class="main-content app-container" id="mainContent">
+        
+        <div class="quiz-header">
+            <div class="quiz-info">
+                <span id="progressText">Chargement...</span>
+                <span id="scoreText">Score: 0</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="scroll-zone" id="scrollContainer">
+            <div id="gameArea"></div>
+        </div>
+
+    </div>
+
+    <template id="question-template">
+        <div class="game-layout">
+            <div class="question-column">
+                <span class="question-badge"></span>
+                <h2 class="question-text"></h2>
+                <div class="answers-list"></div>
+            </div>
+            <div class="image-column" style="display: none;">
+                <img src="" class="quiz-img-display" alt="Image">
+            </div>
+        </div>
+    </template>
+
+    <template id="result-template">
+        <div class="final-result-card">
+            <span class="result-icon"></span>
+            <h2 class="result-title">Entraînement terminé !</h2>
+            <p class="result-message"></p>
+            <div class="result-score-display"></div>
+            <div class="result-actions">
+                <button class="btn-retry">Recommencer</button>
+                <a href="../qcm.html" class="btn-menu">Menu</a>
+            </div>
+        </div>
+        <div class="recap-title-separator">👇 Vos réponses ci-dessous 👇</div>
+    </template>
+
+    <script src="/http/Sidebar/sidebar.js" defer></script>
+    <script src="entrainement.js" defer></script>
+</body>
+</html>

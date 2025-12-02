@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Troupe</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="troupe.css"> 
+</head>
+<body>
+    
+    <script>window.PAGE_TITLE = "MA TROUPE";</script>
+    <script src="/http/Sidebar/sidebar.js"></script>
+
+    <div class="main-content">
+
+        <header class="account-header">
+            <h1 class="username"><span id="troupe-name">...</span></h1>
+        </header>
+
+        <div class="troop-dashboard"> 
+            
+            <div class="role-container section-card chefs-container">
+                <h2 class="section-title">Chefs</h2>
+                <div class="members-list" id="chefs-list">
+                    <p class="loading-message">Chargement des chefs...</p>
+                </div>
+            </div>
+
+            <div class="role-container section-card scouts-container">
+                <h2 class="section-title">Scouts</h2>
+                <div class="members-list" id="scouts-list">
+                    <p class="loading-message">Chargement des scouts...</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <section class="section-card create-account-section" id="createAccountSection">
+            <form id="createAccountForm"> 
+                
+                <h2 class="section-title">Créer un compte</h2>
+
+                <div class="info-grid-container">
+
+                    <div class="info-box">
+                        <label for="newEmailValue" class="info-label">Email</label>
+                        <input type="email" class="info-field" id="newEmailValue" name="newEmail" required>
+                    </div>
+
+                    <div class="info-box">
+                        <label for="newPseudoValue" class="info-label">Pseudo</label>
+                        <input type="text" class="info-field" id="newPseudoValue" name="newPseudo" required>
+                    </div>
+
+                    <div class="info-box">
+                        <label for="newPasswordValue" class="info-label">Mot de passe</label>
+                        <input type="password" class="info-field" id="newPasswordValue" name="newPassword" required>
+                    </div>
+
+                    <div class="info-box">
+                        <label for="newStatusValue" class="info-label">Statut</label>
+                        <select class="info-field" id="newStatusValue" name="newStatus" required>
+                            <option value="scout">Scout</option>
+                            <option value="chef">Chef</option>
+                            <option value="CT">Chef de Troupe (CT)</option>
+                            <option value="admin">Administrateur</option>
+                        </select>
+                    </div>
+                    
+                    <div class="info-box">
+                        <label class="info-label">Troupe</label>
+                        
+                        <div id="troupeSelectContainer" style="display:none;">
+                            <select id="troupeSelect" class="info-field">
+                                </select>
+                        </div>
+
+                        <div id="troupeInputContainer">
+                            <input type="text" class="info-field" id="newTroupeValue" name="newTroupe" required>
+                            
+                            <button type="button" id="backToSelectBtn" style="display:none; margin-top:5px; background:none; border:none; color:#007bff; cursor:pointer; font-size:13px; padding:0;">
+                                ↩ Retour à la liste des troupes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                         <label class="info-label">Photo de profil</label>
+                         <p style="color:#999; font-size:14px; margin:0;">(Non requise)</p>
+                    </div>
+                </div>
+                
+                <footer class="action-footer">
+                    <button type="submit" class="save-button" id="createButton">
+                        Créer le compte
+                    </button>
+                </footer>
+            </form>
+        </section>
+
+    </div> 
+    
+    <div id="notification-toast" class="notification-toast">
+        Compte créé avec succès ! ✅
+    </div>
+    
+    <script src="troupe.js" defer></script>
+</body>
+</html>

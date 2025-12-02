@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | Ma Troupe</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="accueil.css"> 
+</head>
+<body>
+
+    <script>window.PAGE_TITLE = "ACCUEIL";</script>
+    <script src="/http/Sidebar/sidebar.js"></script>
+    
+    <div class="main-content">
+
+        <section class="dashboard-card events-card" id="eventsSection">
+            <div class="news-header-actions">
+                <h2 class="card-title">Événements à venir</h2>
+                <button class="btn-admin btn-add" id="addEventBtn">➕ Nouveau</button>
+            </div>
+            <div class="events-list" id="eventsList">
+                <div class="no-events-message">
+                    <span style="font-size: 2rem; display: block; margin-bottom: 10px;">📅</span>
+                    Aucun événement à venir pour le moment.
+                </div>
+            </div>
+        </section>
+
+        <div class="stats-grid">
+            
+            <section class="dashboard-card stats-card" id="statsCard">
+                <div class="news-header-actions" style="border:none; margin-bottom: 10px;">
+                    <h2 class="card-title">Mes Statistiques</h2>
+                </div>
+
+                <div id="stats-content-data" style="display: none;">
+                    <div class="stat-row">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-qcm-value">--/30</span>
+                            <span class="stat-label">Moyenne QCM</span>
+                        </div>
+                    </div>
+                    </div>
+
+                <div id="stats-content-empty" class="empty-state" style="display: none;">
+                    <div class="empty-icon">zzz</div>
+                    <p>Pas encore de statistiques.</p>
+                    <small>Fais ton premier QCM !</small>
+                    <button class="btn-start-exam" onclick="event.stopPropagation(); window.location.href='/http/QCM/Examen/examen.html'">
+                        Lancer un QCM
+                    </button>
+                </div>
+            </section>
+
+            <section class="dashboard-card stats-card clickable-card" onclick="window.location.href='/http/Accueil/Stats_troupe/stat_troupe.html'">
+                <h2 class="card-title" id="troupeTitle" style="margin-bottom: 20px;">Ma Troupe</h2>
+                
+                <div class="stats-content">
+                    <div class="stat-row">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="troupe-rank-display">--</span>
+                            <span class="stat-label">Mon Rang</span>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-icon">👑</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="troupe-leader-display" style="font-size: 1rem;">--</span>
+                            <span class="stat-label">Top Scout</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="accueil.js"></script>
+</body>
+</html>

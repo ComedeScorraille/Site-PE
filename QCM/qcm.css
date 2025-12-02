@@ -1,0 +1,435 @@
+/* ============================= */
+/* 🛠️ POLICES ET VARIABLES       */
+/* ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    /* --- COULEURS --- */
+    --primary-color: #003366;
+    --accent-color: #007bff;
+    --accent-hover: #0069d9; 
+    --success-color: #28a745;
+    --success-hover: #218838;
+    --text-color: #333333;
+    --bg-light: #f4f7f9;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --input-bg: #f8f9fa;
+    
+    /* --- ESPACEMENTS --- */
+    --card-padding: 25px; 
+    --element-spacing: 15px; 
+    --radius: 12px; 
+
+    /* --- SIDEBAR (synchronisation avec sidebar.css) --- */
+    --sidebar-width: 250px;
+    --header-height: 60px; 
+}
+
+/* ============================= */
+/* 🔹 BASE LAYOUT                */
+/* ============================= */
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--bg-light);
+    color: var(--text-color);
+    margin: 0;
+    padding-top: var(--header-height); 
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 15px; 
+    box-sizing: border-box;
+    
+    /* 🔑 TRANSITION CORRIGÉE : 0.3s pour un décalage plus rapide */
+    transition: 
+        margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+        width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+        opacity 0.3s ease, 
+        max-width 0.3s ease;
+
+    will-change: margin-left, width;
+}
+
+/* ============================= */
+/* 🟢 GESTION SIDEBAR RESPONSIVE */
+/* ============================= */
+
+/* --- DESKTOP : On pousse le contenu (Décalage vers la droite) --- */
+@media (min-width: 769px) {
+    /* Cette classe est ajoutée à <body> par sidebar.js lorsque la sidebar s'ouvre */
+    body.sidebar-open .main-content {
+        margin-left: var(--sidebar-width); /* Pousse tout le contenu */
+        width: calc(100% - var(--sidebar-width)); /* Occupe l'espace restant */
+        max-width: none; 
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+}
+
+/* --- MOBILE : Effet Overlay/Grise l'arrière-plan --- */
+@media (max-width: 768px) {
+    body.sidebar-open .main-content {
+        margin-left: 0;
+        opacity: 0.3;
+        pointer-events: none;
+        user-select: none;
+    }
+}
+
+
+/* ============================= */
+/* 🔹 CONTENU DE LA PAGE         */
+/* ============================= */
+
+/* --- EN-TÊTE --- */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px; 
+}
+.page-title {
+    font-size: 2.5rem; 
+    color: var(--primary-color);
+    font-weight: 800; 
+    margin: 0;
+}
+
+/* --- STRUCTURE DES CARTES --- */
+.section-card {
+    background: var(--card-bg);
+    padding: var(--card-padding);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); 
+    border: 1px solid var(--border-color);
+    margin-bottom: 25px; 
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-size: 1.5rem; 
+    font-weight: 700;
+    margin: 0 0 var(--element-spacing) 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--accent-color); 
+}
+
+.card-description {
+    color: #666;
+    margin-bottom: var(--element-spacing);
+    font-size: 1rem; 
+    line-height: 1.5;
+}
+
+/* ============================= */
+/* 1. ZONE COURS (GRILLE)        */
+/* ============================= */
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; 
+}
+.course-card {
+    background: white;
+    padding: 20px 10px; 
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Transition de 0.2s pour les cartes (garde une animation rapide) */
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.course-card:hover {
+    transform: translateY(-3px); 
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 10px rgba(0, 123, 255, 0.1);
+    background-color: #f7f7ff;
+}
+.course-icon { 
+    font-size: 40px; 
+    margin-bottom: 10px;
+}
+.course-title { 
+    font-weight: 700; 
+    font-size: 1rem; 
+    color: var(--primary-color); 
+    line-height: 1.3;
+}
+
+/* ============================= */
+/* 2. ZONE ENTRAÎNEMENT          */
+/* ============================= */
+
+.training-section-container {
+    display: grid;
+    grid-template-columns: 3fr 1.5fr; 
+    gap: 30px; 
+}
+
+.training-card {
+    border-left: 5px solid var(--accent-color); 
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Sélecteur de Thèmes --- */
+.theme-selector {
+    margin: 0 0 var(--element-spacing) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; 
+}
+.theme-checkbox {
+    background: white;
+    padding: 8px 15px; 
+    border-radius: 50px; 
+    font-size: 0.9rem; 
+    cursor: pointer;
+    border: 1px solid #ced4da;
+    transition: all 0.3s;
+    color: #555;
+    font-weight: 600;
+}
+.theme-checkbox:hover { background-color: #e9ecef; }
+.theme-checkbox.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+/* ⭐️ Bloc Configuration ⭐️ */
+.quiz-config-box {
+    background-color: var(--input-bg);
+    padding: 10px 20px; 
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--element-spacing);
+    border: 1px solid var(--border-color);
+    gap: 15px;
+}
+
+.config-label {
+    font-weight: 700; 
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.config-input, .config-select {
+    padding: 6px 10px; 
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 1rem; 
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    outline: none;
+    background: white;
+    height: 35px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.config-input:focus, .config-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+.config-input { width: 70px; }
+.config-select { width: 100%; }
+
+/* --- Examen Blanc Spécifique --- */
+.mock-exam-card {
+    border-left-color: var(--success-color);
+    background-color: #f8fff8; 
+}
+.mock-exam-card .section-title {
+    color: var(--success-color);
+    border-bottom-color: var(--success-color);
+}
+.exam-config .config-label { color: var(--success-color); }
+.exam-config {
+    background-color: rgba(40, 167, 69, 0.07) !important;
+    border-color: rgba(40, 167, 69, 0.3) !important;
+}
+.exam-icon {
+    font-size: 50px;
+    text-align: center;
+    margin: 10px 0 15px 0;
+    opacity: 1;
+    color: var(--success-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+
+/* ============================= */
+/* 3. ZONE LIVE                  */
+/* ============================= */
+.live-section {
+    background: linear-gradient(135deg, var(--primary-color), #004080);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+}
+.live-section h2 { 
+    margin: 0 0 8px 0; 
+    font-size: 1.8rem; 
+    font-weight: 800;
+}
+.live-section p { 
+    margin: 0 0 20px 0; 
+    opacity: 0.95;
+    font-size: 1rem;
+}
+
+.live-form {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+.live-input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1.3rem;
+    width: 130px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+.btn-live {
+    background: linear-gradient(45deg, #ffc107, #ff9800);
+    color: var(--primary-color);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.4);
+}
+.btn-live:hover {
+    background: linear-gradient(45deg, #ffaa00, #e68900);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 165, 0, 0.5);
+}
+
+/* ============================= */
+/* 4. BOUTONS & ADMIN            */
+/* ============================= */
+
+.admin-controls {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; 
+}
+.admin-button {
+    padding: 12px 25px !important;
+    font-size: 1rem !important;
+    border-radius: 50px !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+    flex-grow: 0; 
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px; 
+    border: none;
+    border-radius: 10px; 
+    font-weight: 700;
+    font-size: 1.05rem; 
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+.btn.full-width { width: 100%; }
+
+.btn-primary { 
+    background: var(--success-color);
+    color: white; 
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+.btn-primary:hover { background: var(--success-hover); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(40, 167, 69, 0.4); }
+
+.btn-outline { 
+    background: white; 
+    border: 2px solid var(--accent-color); 
+    color: var(--accent-color); 
+}
+.btn-outline:hover { 
+    background: var(--accent-color); 
+    color: white; 
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+
+/* ============================= */
+/* 📱 RESPONSIVE GLOBAL          */
+/* ============================= */
+
+@media (max-width: 850px) {
+    .training-section-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content { padding: 10px; }
+    .page-title { font-size: 2rem; }
+    .section-card { padding: 20px; }
+    .courses-grid { 
+        grid-template-columns: 1fr 1fr; 
+        gap: 10px;
+    } 
+    .live-section { padding: 20px 10px; }
+    .live-form { 
+        flex-direction: column; 
+        gap: 10px;
+        align-items: center; 
+    }
+    .live-input, .btn-live { 
+        width: 100%; 
+        max-width: 300px; 
+    }
+    .admin-controls { flex-direction: column; gap: 8px; }
+    .admin-button { width: 100%; }
+}

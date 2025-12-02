@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil</title>
+
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="/http/Profil/profil.css">
+</head>
+<body>
+
+    <div class="main-content">
+
+        <header class="account-header">
+            <div class="profile-photo-container">
+                <img src="/http/Compte/Photo_de_profil/Default.png" class="profile-photo" alt="Photo de profil" id="profilePhoto">
+            </div>
+            <h1 class="username" id="fullUsername">Chargement...</h1>
+        </header>
+
+        <section class="section-card" id="profileCard">
+            <h2 class="section-title">Infos Scout</h2>
+
+            <div class="info-grid-container">
+                <div class="info-box">
+                    <label class="info-label">Rôle</label>
+                    <span id="roleDisplayValue" class="info-field static-role-display">Chargement...</span>
+                    <select id="roleSelect" class="info-field editable-select"> 
+                        <option value="scout">Scout</option>
+                        <option value="chef">Chef</option>
+                        <option value="ct">Chef de Troupe (CT)</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div class="info-box">
+                    <label class="info-label">Troupe</label>
+                    <input id="troupeValue" type="text" class="info-field" value="Chargement..." readonly>
+                </div>
+            </div>
+
+            <footer id="managerFooter" class="action-footer" style="display:none;">
+                <div class="footer-buttons-container">
+                    <button id="saveRoleButton" class="action-button" style="display:none;">Sauvegarder le rôle</button>
+                    <button id="deleteProfileButton" class="action-button delete-button">Supprimer le Profil</button>
+                </div>
+            </footer>
+        </section>
+
+        <section class="section-card" style="margin-top: 30px;">
+            <h2 class="section-title">Performances</h2>
+            
+            <div class="stats-grid">
+                
+                <div class="stat-box">
+                    <div class="stat-icon bg-blue">📝</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="statExamens">0</span>
+                        <span class="stat-label">QCM Examens faits</span>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon bg-green">🎯</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="statMoyenne">-/30</span>
+                        <span class="stat-label">Moyenne Examens</span>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon bg-purple">🔢</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="statQuestions">0</span>
+                        <span class="stat-label">Questions répondues</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <div id="notification-toast" class="notification-toast"></div>
+
+    <script>
+        window.PAGE_TITLE = "Mon Profil";
+    </script>
+
+    <script src="/http/Profil/profil.js" defer></script>
+    <script src="/http/Sidebar/sidebar.js" defer></script>
+</body>
+</html>

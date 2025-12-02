@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="stat.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <script>window.PAGE_TITLE = "STATISTIQUES";</script>
+    <script src="/http/Sidebar/sidebar.js"></script>
+
+    <div class="main-content" id="mainContent">
+        
+        <div class="kpi-grid">
+            <div class="kpi-card blue">
+                <div class="kpi-icon">📝</div>
+                <div class="kpi-info">
+                    <h3>Examens QCM</h3>
+                    <div class="value" id="kpi-nb-exams">0</div>
+                </div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-icon">⚖️</div>
+                <div class="kpi-info">
+                    <h3>Moyenne QCM</h3>
+                    <div class="value" id="kpi-avg-score">--/30</div>
+                </div>
+            </div>
+            <div class="kpi-card purple">
+                <div class="kpi-icon">📚</div>
+                <div class="kpi-info">
+                    <h3>Questions QCM</h3>
+                    <div class="value" id="kpi-total-questions">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2>📈 Évolution</h2>
+                    <span class="badge-tag">EXAMEN QCM</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="card-header">
+                    <h2>⚓ Compétences</h2>
+                    <div class="chart-toolbar">
+                        <select id="modeSelect" class="stat-select-mini">
+                            <option value="examen">Examen QCM</option>
+                            <option value="entrainement">Entraînement QCM</option>
+                            <option value="mixte" selected>Mixte</option>
+                        </select>
+                        
+                        <select id="rangeSelect" class="stat-select-mini">
+                            <option value="10">10 der.</option>
+                            <option value="30" selected>30 der.</option>
+                            <option value="1000">Tout</option>
+                        </select>
+                        <select id="typeSelect" class="stat-select-mini">
+                            <option value="radar">Radar</option>
+                            <option value="bar">Barres</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="competenceChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="stat.js" defer></script>
+</body>
+</html>

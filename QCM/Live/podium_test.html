@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST PODIUM</title>
+    <link rel="stylesheet" href="live.css"> 
+    <style>
+        /* Styles spécifiques pour le DEBUG uniquement */
+        body { overflow: auto; background: #111; }
+        .debug-panel {
+            position: fixed; top: 10px; right: 10px; z-index: 9999;
+            background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px;
+            display: flex; flex-direction: column; gap: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .debug-panel button { padding: 8px; cursor: pointer; font-weight: bold; }
+        .split-screen {
+            display: flex; width: 100%; height: 100vh;
+        }
+        .split-left { flex: 1; border-right: 2px dashed white; position: relative; }
+        .split-right { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; background: #000; }
+        
+        /* Titres de debug */
+        .zone-label {
+            position: absolute; top: 0; left: 0; background: yellow; color: black; 
+            padding: 5px 10px; font-weight: bold; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="debug-panel">
+        <h3>🛠️ DEBUG PODIUM</h3>
+        <div>Rang actuel : <span id="debug-rank">--</span></div>
+        <button onclick="startSimulation()">▶️ Lancer Reveal Auto</button>
+        <button onclick="nextStep()">⏭️ Pas à pas (Suivant)</button>
+        <button onclick="resetSim()">🔄 Reset</button>
+        <hr>
+        <label>
+            <input type="checkbox" id="chk-me-winner" onchange="resetSim()"> 
+            Je suis le 1er (#1)
+        </label>
+        <label>
+            <input type="checkbox" id="chk-me-middle" checked onchange="resetSim()"> 
+            Je suis le 5ème (#5)
+        </label>
+    </div>
+
+    <div class="split-screen">
+        
+        <div class="split-left">
+            <div class="zone-label">VUE ADMIN (Grand Écran)</div>
+            
+            <section class="view-section" style="display:flex;">
+                <div id="podium-admin-view" style="width: 100%; max-width: 800px;">
+                    <h1 style="margin-bottom: 30px; font-size: 3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">🏆 CLASSEMENT FINAL 🏆</h1>
+                    <div id="podium-list-container">
+                        </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="split-right">
+            <div class="zone-label">VUE JOUEUR (Téléphone)</div>
+
+            <section class="view-section" style="position: relative; width: 100%; height: 100%;">
+                
+                <div id="podium-player-wait" class="hidden" style="text-align: center;">
+                    <div class="spinner" style="margin: 0 auto 30px auto;"></div>
+                    <h2 style="font-size: 2rem;">Regardez l'écran principal...</h2>
+                    <p style="opacity: 0.7; font-size: 1.2rem;">Suspense ! Votre résultat arrive.</p>
+                </div>
+
+                <div id="podium-player-result" class="hidden" style="text-align: center; animation: popIn 0.5s ease;">
+                    <div style="font-size: 1.5rem; opacity: 0.8; font-weight: bold;">VOUS TERMINEZ</div>
+                    <div id="my-final-rank" style="font-size: 8rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; text-shadow: 0 5px 20px rgba(0,0,0,0.5);">#?</div>
+                    <div style="font-size: 1.5rem; margin-top: 10px;">sur <span id="total-players-count">0</span> marins</div>
+                    
+                    <div class="score-pill" style="margin-top: 30px; display: inline-block; font-size: 1.5rem; padding: 10px 30px;">
+                        Score : <span id="my-final-score">0</span> pts
+                    </div>
+                    <br><br><br>
+                    <button class="btn-main">Retour au menu</button>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION MOCK ---
+        const TOTAL_PLAYERS = 10;
+        let players = [];
+        let revealRank = TOTAL_PLAYERS + 1;
+        let myPlayerId = 5; // Par défaut je suis le joueur ID 5 (qui sera rang 5)
+        let autoInterval = null;
+
+        // --- 1. GÉNÉRATION DES FAUX JOUEURS ---
+        function generatePlayers() {
+            players = [];
+            for (let i = 1; i <= TOTAL_PLAYERS; i++) {
+                players.push({
+                    id: i,
+                    pseudo: `Marin_${i}`, // Pseudo simple
+                    score: (TOTAL_PLAYERS - i + 1) * 1000 + Math.floor(Math.random() * 500), // Score décroissant pour le tri
+                    avatar_url: null
+                });
+            }
+            // Simulation du tri SQL (Score DESC)
+            // players[0] est le premier, players[9] est le dernier
+            // Donc ID 1 = 1er, ID 10 = 10ème
+        }
+
+        // --- 2. LOGIQUE D'AFFICHAGE (La même que live.js) ---
+        function render() {
+            const container = document.getElementById('podium-list-container');
+            const playerWait = document.getElementById('podium-player-wait');
+            const playerRes = document.getElementById('podium-player-result');
+            
+            document.getElementById('debug-rank').textContent = revealRank;
+
+            // A. RENDER ADMIN
+            container.innerHTML = ''; 
+            // On parcourt à l'envers pour empiler
+            for (let i = players.length - 1; i >= 0; i--) {
+                const p = players[i];
+                const pRank = i + 1; 
+
+                if (pRank >= revealRank) {
+                    const row = document.createElement('div');
+                    
+                    // Classe CSS Animation : Si c'est le rang qu'on vient de révéler
+                    const isNew = (pRank === revealRank);
+                    row.className = `podium-row rank-${pRank} ${isNew ? 'pop-in-new' : ''}`;
+                    
+                    row.innerHTML = `
+                        <div class="rank-num">#${pRank}</div>
+                        <img src="/http/Images/default_avatar.png" class="rank-avatar">
+                        <div class="rank-name">${p.pseudo}</div>
+                        <div class="rank-score">${p.score} pts</div>
+                    `;
+                    container.prepend(row); // Ajoute en haut
+                }
+            }
+
+            // B. RENDER JOUEUR
+            // Calcul de mon rang
+            let myRank = 0;
+            let me = null;
+            
+            // On détermine qui "Je" suis basé sur les checkbox de debug
+            if(document.getElementById('chk-me-winner').checked) myPlayerId = 1; // Je suis le 1er
+            else if(document.getElementById('chk-me-middle').checked) myPlayerId = 5; // Je suis le 5ème
+            
+            // On cherche mes infos
+            players.forEach((p, index) => {
+                if(p.id === myPlayerId) {
+                    myRank = index + 1;
+                    me = p;
+                }
+            });
+
+            // Logique d'affichage téléphone
+            if (myRank >= revealRank && revealRank <= TOTAL_PLAYERS) {
+                // C'est révélé !
+                playerWait.classList.add('hidden');
+                playerRes.classList.remove('hidden');
+                
+                document.getElementById('my-final-rank').textContent = "#" + myRank;
+                document.getElementById('total-players-count').textContent = TOTAL_PLAYERS;
+                document.getElementById('my-final-score').textContent = me.score;
+            } else {
+                // Pas encore...
+                playerWait.classList.remove('hidden');
+                playerRes.classList.add('hidden');
+            }
+        }
+
+        // --- 3. CONTRÔLES DEBUG ---
+        function nextStep() {
+            if (revealRank > 1) {
+                revealRank--;
+                render();
+            } else {
+                alert("Classement terminé !");
+                clearInterval(autoInterval);
+            }
+        }
+
+        function startSimulation() {
+            if(autoInterval) clearInterval(autoInterval);
+            autoInterval = setInterval(nextStep, 4000); // 4 secondes comme demandé
+        }
+
+        function resetSim() {
+            if(autoInterval) clearInterval(autoInterval);
+            generatePlayers();
+            revealRank = TOTAL_PLAYERS + 1;
+            render();
+            
+            // Gestion exclusive des checkbox
+            document.getElementById('chk-me-winner').addEventListener('change', function() {
+                if(this.checked) document.getElementById('chk-me-middle').checked = false;
+            });
+            document.getElementById('chk-me-middle').addEventListener('change', function() {
+                if(this.checked) document.getElementById('chk-me-winner').checked = false;
+            });
+        }
+
+        // Init
+        resetSim();
+
+    </script>
+</body>
+</html>

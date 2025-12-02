@@ -1,0 +1,293 @@
+/* ============================= */
+/* 🛠️ IMPORTS & VARIABLES        */
+/* ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #001f3f;
+    --accent-color: #4da6ff;
+    --text-color: #333333;
+    --text-muted: #64748b;
+    --bg-light: #f4f6f8;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --sidebar-width: 250px;
+    
+    /* 📐 VARIABLE D'ESPACEMENT MAGIQUE */
+    /* Change cette valeur, et tout s'aligne partout */
+    --card-gap: 24px; 
+}
+
+/* ============================= */
+/* 🔹 LAYOUT GÉNÉRAL             */
+/* ============================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-color);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 20px 40px 20px;
+    width: 100%;
+    transition: margin-left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* ✨ LA CLÉ DU SUCCÈS : Flexbox avec Gap */
+    /* Au lieu de mettre des marges aux enfants, on dit au parent : "Espace tout de X px" */
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap); 
+}
+
+/* ⭐️ LOGIQUE SIDEBAR (Desktop) ⭐️ */
+@media (min-width: 901px) {
+    body.sidebar-open .main-content {
+        margin-left: var(--sidebar-width) !important;
+        width: calc(100% - var(--sidebar-width)) !important;
+        max-width: none;
+    }
+}
+/* ⭐️ LOGIQUE SIDEBAR (Mobile/Tablette) ⭐️ */
+@media (max-width: 900px) {
+    body.sidebar-open .main-content {
+        opacity: 0.3;
+        pointer-events: none;
+    }
+}
+
+/* ============================= */
+/* 🔹 STYLE CARTE GÉNÉRIQUE      */
+/* ============================= */
+.dashboard-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    
+    /* 🚫 ON ENLÈVE LE MARGIN-BOTTOM */
+    /* C'est le 'gap' du parent .main-content qui gère l'espace maintenant */
+    margin-bottom: 0; 
+    
+    overflow: hidden;
+}
+
+.news-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+    gap: 15px;
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.btn-admin {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.btn-admin:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* ============================= */
+/* 🔹 2. SECTION ÉVÉNEMENTS      */
+/* ============================= */
+.events-list {
+    display: flex;
+    flex-direction: column;
+    /* On utilise une fraction du gap principal pour l'intérieur des listes */
+    gap: 12px; 
+}
+
+.no-events-message {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 40px 0;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+}
+
+.event-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.event-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-color: var(--accent-color);
+}
+
+.event-date {
+    background: #eff6ff;
+    color: var(--accent-color);
+    border: none;
+    border-radius: 10px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+.event-date .day { font-weight: 800; font-size: 1.3rem; line-height: 1; }
+.event-date .month { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+
+.event-details { flex: 1; padding-right: 10px; }
+.event-details h4 { margin: 0 0 4px 0; color: var(--primary-color); font-size: 1rem; font-weight: 700; }
+.event-details p { margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }
+
+.btn-details {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.btn-details:hover { 
+    border-color: var(--accent-color); 
+    color: var(--accent-color); 
+    background: #eff6ff; 
+}
+
+/* ============================= */
+/* 🔹 3. STATISTIQUES (GRID)     */
+/* ============================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    
+    /* ✨ LA MÊME VARIABLE ICI */
+    /* Cela garantit que l'espace ENTRE les colonnes est identique à l'espace ENTRE les lignes */
+    gap: var(--card-gap);
+    
+    width: 100%; /* S'assure de prendre toute la largeur dispo */
+}
+
+/* Cartes cliquables */
+.clickable-card {
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.clickable-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: var(--accent-color);
+}
+.clickable-card::after {
+    content: '→';
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+.clickable-card:hover::after { opacity: 1; transform: translateX(5px); }
+
+.stats-content { display: flex; flex-direction: column; }
+
+.stat-row {
+    display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid #f1f5f9;
+}
+.stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-row:first-child { padding-top: 0; }
+
+.stat-icon {
+    font-size: 1.8rem; margin-right: 16px; width: 48px; height: 48px;
+    background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    border: 1px solid #f1f5f9;
+}
+
+.stat-info { display: flex; flex-direction: column; }
+.stat-value { font-size: 1.3rem; font-weight: 800; color: var(--primary-color); line-height: 1.2; }
+.stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+/* Stats vides */
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 0; }
+.empty-icon { font-size: 2.5rem; margin-bottom: 10px; opacity: 0.4; filter: grayscale(100%); }
+.empty-state p { margin: 0; font-weight: 700; color: var(--primary-color); }
+.empty-state small { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; }
+
+.btn-start-exam {
+    background-color: var(--accent-color); color: white; border: none; padding: 10px 20px;
+    border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 10px rgba(77, 166, 255, 0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+.btn-start-exam:hover { background-color: #3b82f6; transform: scale(1.05); }
+
+
+/* ================================================= */
+/* 📱 RESPONSIVE (MOBILE & TABLETTE)                 */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    /* ✨ On réduit l'espacement global sur mobile pour que ce soit plus élégant */
+    :root {
+        --card-gap: 16px; 
+    }
+
+    .main-content { padding: 15px; }
+    .dashboard-card { padding: 16px; }
+
+    .news-header-actions { flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+    .card-title { font-size: 1.1rem; }
+
+    .event-item { flex-direction: column; align-items: flex-start; position: relative; }
+    .event-date { flex-direction: row; width: auto; height: auto; background: transparent; padding: 0; margin-bottom: 8px; margin-right: 0; gap: 6px; }
+    .event-date .day { font-size: 1rem; color: var(--accent-color); }
+    .event-date .month { font-size: 0.9rem; color: var(--text-muted); }
+    
+    .event-details { width: 100%; margin-bottom: 12px; }
+    .btn-details { width: 100%; text-align: center; background-color: #f8fafc; padding: 10px; }
+
+    /* La grille respectera le nouveau --card-gap automatiquement */
+    .stats-grid { grid-template-columns: 1fr; }
+
+    .stat-row { padding: 12px 0; }
+    .stat-icon { width: 40px; height: 40px; font-size: 1.5rem; margin-right: 12px; }
+}
+
+@media (max-width: 380px) {
+    .card-title { font-size: 1rem; }
+    .btn-admin { padding: 4px 8px; font-size: 0.8rem; }
+}

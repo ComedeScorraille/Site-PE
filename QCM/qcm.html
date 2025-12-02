@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="/http/Sidebar/sidebar.css">
+    <link rel="stylesheet" href="qcm.css"> 
+</head>
+<body>
+    
+    <script>
+        window.PAGE_TITLE = "QCM"; 
+    </script>
+
+    <div class="main-content">
+
+        <section class="section-card courses-section">
+            <h2 class="section-title">Cours</h2>
+            
+            <div class="courses-grid">
+                <a href="/http/QCM/Cours/Fiche_balisage.pdf" target="_blank" class="course-card">
+                    <span class="course-icon">🚩</span>
+                    <div class="course-title">Balisage</div>
+                </a>
+                <a href="/http/QCM/Cours/Fiche_règles_de_barre.pdf" target="_blank" class="course-card">
+                    <span class="course-icon">🚢</span>
+                    <div class="course-title">Règles de Barre et de Route</div>
+                </a>
+                <a href="/http/QCM/Cours/Fiche_feux_et_marques.pdf" target="_blank" class="course-card">
+                    <span class="course-icon">💡</span>
+                    <div class="course-title">Feux et Marques des Navires</div>
+                </a>
+                <a href="/http/QCM/Cours/Fiche_signaux_sonores.pdf" target="_blank" class="course-card">
+                    <span class="course-icon">📣</span>
+                    <div class="course-title">Signaux Sonores et Lumineux</div>
+                </a>
+                <a href="#" target="_blank" class="course-card">
+                    <span class="course-icon">☁️</span>
+                    <div class="course-title">Météo</div>
+                </a>
+                <a href="#" target="_blank" class="course-card">
+                    <span class="course-icon">📻</span>
+                    <div class="course-title">VHF et Communication</div>
+                </a>
+                <a href="#" target="_blank" class="course-card">
+                    <span class="course-icon">⚜️</span>
+                    <div class="course-title">Réglementations Scouts</div>
+                </a>
+            </div>
+        </section>
+
+        <div class="training-section-container">
+            
+            <section class="section-card training-card">
+                <h2 class="section-title">Entraînements</h2>
+                <p class="card-description">Choisis tes thèmes et configure ta série :</p>
+                
+                <div class="theme-selector" id="themeSelector">
+                    </div>
+
+                <div class="quiz-config-box">
+                    <label for="questionCount" class="config-label">Nombre de questions :</label>
+                    <input type="number" id="questionCount" class="config-input" min="10" max="30" value="10">
+                </div>
+
+                <button class="btn btn-outline full-width" id="startCustomQuiz">
+                    Lancer l'entraînement
+                </button>
+            </section>
+
+            <section class="section-card training-card mock-exam-card">
+                <h2 class="section-title">⏱️ Examen Blanc</h2>
+                <p class="card-description">Conditions réelles. 30 questions aléatoires sur tous les thèmes.</p>
+                
+                <div class="quiz-config-box exam-config">
+                    <label for="examTimer" class="config-label">Temps par question :</label>
+                    
+                    <select id="examTimer" class="config-select">
+                        <option value="60" selected>⏱️ 1 min</option>
+                        <option value="30">⚡ 30 sec</option>
+                        <option value="20">🔥 20 sec</option>
+                        <option value="10">☠️ 10 sec</option>
+                    </select>
+                </div>
+
+                <div class="exam-icon">📝</div>
+                
+                <button class="btn btn-primary full-width" id="startMockExam">
+                    Commencer l'examen
+                </button>
+            </section>
+        </div>
+
+        <section class="live-section">
+            <div class="live-content">
+                <h2>🎮 Mode Live</h2>
+                <p>Le chef a lancé une session ?</p>
+                <div class="live-form">
+                    <input type="text" class="live-input" placeholder="CODE PIN" maxlength="4" id="livePinInput">
+                    <button class="btn-live" id="joinSessionBtn">REJOINDRE 🚀</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="admin-controls" id="adminControls">
+            <button class="btn btn-outline admin-button" id="editQuestionsBtn">
+                ⚙️ Admin : Éditer la banque de questions
+            </button>
+            <button class="btn btn-outline admin-button" id="launchLiveSessionBtn">
+                🎮 Admin : Lancer une session Live
+            </button>
+        </div>
+
+    </div>
+    
+    <div id="notification-toast" class="notification-toast"></div>
+
+    <script src="/http/Sidebar/sidebar.js" defer></script>
+    <script src="qcm.js" defer></script>
+</body>
+</html>

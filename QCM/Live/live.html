@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QCM Live</title>
+    <link rel="shortcut icon" href="/http/Images/croixsuf.png" />
+    <link rel="stylesheet" href="live.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <section id="view-login" class="view-section active">
+            <div class="login-card">
+                <div class="logo-area">⛵</div>
+                <h1>Rejoindre la Régate</h1>
+                <div class="input-group">
+                    <input type="tel" id="input-pin" placeholder="Code PIN" maxlength="6" autocomplete="off">
+                    <input type="text" id="input-pseudo" placeholder="Ton Pseudo" maxlength="12" autocomplete="off">
+                </div>
+                <button id="btn-join" class="btn-main">EMBARQUER !</button>
+                <div id="msg-error" class="error-msg"></div>
+            </div>
+        </section>
+
+        <section id="view-lobby" class="view-section hidden">
+            <div class="lobby-header">
+                <div class="status-badge">Code PIN de la session :</div>
+                <div class="pin-display"><span id="lobby-pin">----</span></div>
+            </div>
+            <div id="admin-start-zone" class="hidden">
+                <div class="admin-info">Joueurs prêts : <span id="player-count">0</span></div>
+                <button id="btn-start-game" class="btn-action pulse">LANCER LA COURSE 🚀</button>
+            </div>
+            <div class="players-grid" id="lobby-players-list"></div>
+        </section>
+
+        <section id="view-game-admin" class="view-section hidden">
+            <div class="admin-top-bar">
+                <div class="timer-box" id="admin-timer">30</div>
+                <div class="response-counter">Réponses : <span id="admin-rep-count">0/0</span></div>
+            </div>
+
+            <div class="admin-game-layout" id="admin-mode-question">
+                <div class="admin-left-col">
+                    <h2 id="admin-q-text">Chargement...</h2>
+                    <div class="admin-answers-list">
+                        <div class="admin-ans-row red"><span class="letter-box">A</span><span id="admin-rep-a" class="ans-text">...</span></div>
+                        <div class="admin-ans-row blue"><span class="letter-box">B</span><span id="admin-rep-b" class="ans-text">...</span></div>
+                        <div class="admin-ans-row yellow"><span class="letter-box">C</span><span id="admin-rep-c" class="ans-text">...</span></div>
+                        <div class="admin-ans-row green"><span class="letter-box">D</span><span id="admin-rep-d" class="ans-text">...</span></div>
+                    </div>
+                </div>
+                <div class="admin-right-col" id="admin-q-img-box" style="display:none;">
+                    <img id="admin-q-img" src="" alt="Illustration">
+                </div>
+            </div>
+
+            <div class="admin-stats-layout hidden" id="admin-mode-stats">
+                <h2>Répartition des réponses</h2>
+                <div class="chart-container">
+                    <div class="chart-bar-col">
+                        <div class="bar-fill red" id="bar-a" style="height: 0%;"></div>
+                        <span class="bar-count" id="count-a">0</span>
+                        <span class="bar-label">A</span>
+                    </div>
+                    <div class="chart-bar-col">
+                        <div class="bar-fill blue" id="bar-b" style="height: 0%;"></div>
+                        <span class="bar-count" id="count-b">0</span>
+                        <span class="bar-label">B</span>
+                    </div>
+                    <div class="chart-bar-col">
+                        <div class="bar-fill yellow" id="bar-c" style="height: 0%;"></div>
+                        <span class="bar-count" id="count-c">0</span>
+                        <span class="bar-label">C</span>
+                    </div>
+                    <div class="chart-bar-col">
+                        <div class="bar-fill green" id="bar-d" style="height: 0%;"></div>
+                        <span class="bar-count" id="count-d">0</span>
+                        <span class="bar-label">D</span>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-controls">
+                <button id="btn-next-question" class="btn-main hidden">Question Suivante ➡️</button>
+            </div>
+        </section>
+
+        <section id="view-game-player" class="view-section hidden">
+            <div class="player-header">
+                <div class="player-identity">
+                    <img id="player-header-avatar" src="/http/Images/default_avatar.png" alt="Avatar">
+                    <span id="player-header-pseudo">Joueur</span>
+                </div>
+                <div class="score-pill">🏆 <span id="player-score">0</span></div>
+            </div>
+            
+            <div class="player-pad">
+                <button class="pad-btn red" data-val="reponse_a">A</button>
+                <button class="pad-btn blue" data-val="reponse_b">B</button>
+                <button class="pad-btn yellow" data-val="reponse_c">C</button>
+                <button class="pad-btn green" data-val="reponse_d">D</button>
+            </div>
+            
+            <div id="view-wait-result" class="overlay-wait hidden"></div>
+
+            <div id="view-round-feedback" class="overlay-feedback hidden">
+                <div id="feedback-icon"></div>
+                <h2 id="feedback-title"></h2>
+                <div id="feedback-points"></div>
+            </div>
+        </section>
+
+        <section id="view-podium" class="view-section hidden">
+            
+            <div id="podium-admin-view" class="hidden" style="width: 100%; max-width: 800px;">
+                <h1 style="margin-bottom: 30px; font-size: 3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">🏆 CLASSEMENT FINAL 🏆</h1>
+                <div id="podium-list-container"></div>
+                <br>
+                <button id="btn-end-session-final" class="btn-quit" style="margin-top: 30px;">Fermer la session 🛑</button>
+            </div>
+
+            <div id="podium-player-wait" class="hidden" style="text-align: center;">
+                <div class="spinner" style="margin: 0 auto 30px auto;"></div>
+                <h2 style="font-size: 2rem;">Regardez l'écran principal...</h2>
+                <p style="opacity: 0.7; font-size: 1.2rem;">Suspense ! Votre résultat arrive.</p>
+            </div>
+
+            <div id="podium-player-result" class="hidden" style="text-align: center; animation: popIn 0.5s ease;">
+                <div style="font-size: 1.5rem; opacity: 0.8; font-weight: bold;">VOUS TERMINEZ</div>
+                <div id="my-final-rank" style="font-size: 8rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; text-shadow: 0 5px 20px rgba(0,0,0,0.5);">#?</div>
+                <div style="font-size: 1.5rem; margin-top: 10px;">sur <span id="total-players-count">0</span> marins</div>
+                
+                <div class="score-pill" style="margin-top: 30px; display: inline-block; font-size: 1.5rem; padding: 10px 30px;">
+                    Score : <span id="my-final-score">0</span> pts
+                </div>
+                <br><br><br>
+                <a href="../qcm.html" class="btn-main">Retour au menu</a>
+            </div>
+
+        </section>
+
+    </div>
+    <script src="live.js" defer></script>
+</body>
+</html>

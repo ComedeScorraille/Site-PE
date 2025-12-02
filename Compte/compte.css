@@ -1,0 +1,333 @@
+/* ============================= */
+/* 🛠️ IMPORTER LA POLICE ROBOTO   */
+/* ============================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* ============================= */
+/* 🔹 VARIABLES GLOBALES            */
+/* ============================= */
+:root {
+    /* Variables Compte (Conservées) */
+    --primary-color: #003366;
+    --accent-color: #007bff;
+    --text-color: #333333;
+    --bg-light: #f4f7f9;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --sidebar-width: 250px;
+}
+/* ============================= */
+/* 🔹 RESET & BODY                  */
+/* ============================= */
+body {
+    font-family: "Inter", "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--bg-light), #ffffff);
+    color: var(--text-color);
+    padding-top: 70px; /* Laisse l'espace si une navbar existe */
+    min-height: 100vh;
+}
+/* ============================= */
+/* 🔹 CONTENU PRINCIPAL (.main-content) */
+/* ============================= */
+.main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, width 0.3s ease, max-width 0.3s ease;
+}
+
+body.sidebar-open .main-content {
+    transform: translateX(calc(var(--sidebar-width) / 2));
+    max-width: 900px;
+}
+
+/* ===== HEADER PROFIL ===== */
+.account-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+.profile-photo-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+.username {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+    margin-bottom: 0px;
+}
+/* ===== CARTE DE SECTION ===== */
+.section-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+.section-title {
+    color: var(--primary-color);
+    font-size: 24px;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+}
+/* ===== GRILLE D'INFORMATIONS ===== */
+.info-grid-container {
+    /* Ajusté pour une meilleure gestion des deux lignes simplifiées */
+    display: grid;
+    /* Conserve la flexibilité de deux colonnes sur grand écran */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px;
+}
+.info-box {
+    /* Assure que chaque boîte occupe l'espace disponible */
+    width: 100%;
+}
+.info-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+.info-field {
+    background: var(--bg-light);
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    font-size: 16px;
+    color: var(--text-color);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    /* Assurez-vous que l'input readonly du mot de passe est aussi stylisé */
+}
+.info-field:focus,
+.editable-field:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    background-color: white;
+}
+
+/* ===== PIED DE PAGE & BOUTON SAUVEGARDE ===== */
+.action-footer {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 30px;
+    text-align: right;
+    padding-bottom: 10px;
+}
+.save-button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--card-bg);
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.save-button:hover {
+    background-color: #0056b3;
+}
+/* MOBILE */
+@media (max-width: 700px) {
+    .main-content {
+        padding: 15px;
+    }
+    .info-grid-container {
+        /* Force une seule colonne sur mobile */
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Fichier : compte.css (Ajouter à la fin du fichier) */
+
+/* ===== STYLE ET POSITION DE LA NOTIFICATION TOAST ===== */
+.notification-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #4CAF50; /* Vert pour le succès */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0; /* Caché par défaut */
+    visibility: hidden;
+    transform: translateY(100px); /* Déplacement initial vers le bas */
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out, visibility 0.4s;
+    z-index: 2000; /* Assurez-vous qu'il est au-dessus de tout */
+}
+
+/* Classe pour afficher la notification */
+.notification-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Fichier : compte.css (Ajouter à la fin) */
+
+/* Styles pour le groupe d'input de photo */
+.photo-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Masquer l'input file par défaut et utiliser le bouton stylisé */
+.hidden-file-input {
+    display: none;
+}
+
+/* Style pour afficher le nom du fichier sélectionné */
+.file-name-display {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* S'assurer que le bouton d'upload est stylisé comme un bouton, pas comme le bouton Enregistrer principal */
+#selectPhotoButton {
+    background-color: #6c757d; /* Gris pour l'action secondaire */
+    transition: background-color 0.2s;
+    margin-top: 0 !important; /* Annule le margin du bouton Enregistrer */
+}
+
+#selectPhotoButton:hover {
+    background-color: #5a6268;
+}
+
+/* Fichier : compte.css (À ajouter ou vérifier) */
+
+/* ... (Vos styles existants) ... */
+
+/* ===== HEADER PROFIL ===== */
+
+.profile-photo-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden; 
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+/* NOUVEAU/ESSENTIEL : Assure que l'image remplit son conteneur circulaire */
+.profile-photo {
+    width: 100%;       /* L'image prend toute la largeur du conteneur (120px) */
+    height: 100%;      /* L'image prend toute la hauteur du conteneur (120px) */
+    object-fit: cover; /* Assure que l'image couvre le conteneur sans déformation */
+    display: block;    /* Évite les petits espaces blancs causés par le mode inline */
+}
+
+/* ... (Le reste de votre CSS) ... */
+
+
+@media (max-width: 1100px) {
+    body.sidebar-open .main-content {
+        transform: translateX(calc(var(--sidebar-width) / 2)); 
+        max-width: 750px; 
+    }
+}
+@media (max-width: 1000px) {
+    body.sidebar-open .main-content {
+        transform: translateX(calc(var(--sidebar-width) / 2)); 
+        max-width: 600px; 
+    }
+}
+@media (max-width: 850px) {
+    body.sidebar-open .main-content {
+        transform: translateX(calc(var(--sidebar-width) / 2)); 
+        max-width: 500px; 
+    }
+}
+@media (max-width: 600px) {
+    body.sidebar-open .main-content {
+        background-color: #f0f0f0;
+        display: none !important; 
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* Fichier : compte.css (Ajouter ou modifier cette section) */
+
+@media (max-width: 380px) {
+    /* Styles pour la page principale */
+    .main-content {
+        padding: 10px; /* Réduit le padding général pour gagner de l'espace */
+    }
+
+    .section-card {
+        padding: 20px 10px;
+    }
+    
+    /* 1. Assurez-vous que la grille est à 1 colonne */
+    .info-grid-container {
+        grid-template-columns: 1fr;
+        gap: 15px; 
+    }
+
+    /* 2. Réduction du conteneur de la photo */
+    .profile-photo-container {
+        width: 100px; 
+        height: 100px;
+    }
+
+    /* 3. CONTRAINTE DES CHAMPS D'INSERTION (.info-field) */
+    /* Nous ne réduisons pas la police pour garder la même taille d'élément */
+    .info-field {
+        padding: 12px; /* Ajuste légèrement le padding intérieur */
+        /* La largeur de 100% est maintenue, mais la contrainte est sur le padding/marge */
+    }
+
+    /* 4. AJUSTEMENT du groupe d'upload de photo (car il a un bouton) */
+    .photo-input-group {
+        flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si l'espace est trop petit */
+        gap: 5px;
+    }
+    
+    #selectPhotoButton {
+        padding: 8px 10px !important; /* Réduit la taille du bouton d'upload */
+        font-size: 14px; /* Optionnel : réduit légèrement le texte du bouton */
+    }
+    
+    /* Pour les écrans très serrés (300px), assurez-vous que les marges ne cassent pas */
+}
